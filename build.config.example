@@ -1,0 +1,88 @@
+# libdemo Build Configuration
+# Copyright (c) 2025 Your Organization
+# SPDX-License-Identifier: Apache-2.0
+#
+# This is a template configuration file for building libdemo library.
+# Copy this file to 'build.config' and modify according to your environment.
+#
+# Usage:
+#   cp build.config.example build.config
+#   # Edit build.config with your paths
+#   ./build.sh debug
+
+# ============================================================================
+# Zephyr SDK Configuration
+# ============================================================================
+
+# Path to your Zephyr SDK installation
+# IMPORTANT: Use forward slashes (/) or double backslashes (\\) on Windows
+#
+# Linux/WSL:  /home/username/zephyr-sdk-0.17.0
+# Windows:    C:/zephyr-sdk-0.17.0  (RECOMMENDED - forward slashes)
+# Windows:    C:\\zephyr-sdk-0.17.0 (double backslashes also work)
+# macOS:      /opt/zephyr-sdk-0.17.0
+ZEPHYR_SDK_PATH=/home/cyliu/zephyr-sdk-0.17.0
+
+# ============================================================================
+# Toolchain Configuration
+# ============================================================================
+
+# Toolchain prefix (usually arm-zephyr-eabi for Zephyr SDK)
+# Alternatives: arm-none-eabi, arm-linux-gnueabihf
+TOOLCHAIN_PREFIX=arm-zephyr-eabi
+
+# ============================================================================
+# Target Architecture Configuration
+# ============================================================================
+
+# Target ARM CPU (Cortex-M series)
+# Options: cortex-m3, cortex-m4, cortex-m7, cortex-m33, cortex-m55
+ARM_CPU=cortex-m4
+
+# ARM Thumb instruction set (usually -mthumb for Cortex-M)
+ARM_THUMB=-mthumb
+
+# ARM Application Binary Interface
+# Options: aapcs, aapcs-linux
+ARM_ABI=-mabi=aapcs
+
+# Half-precision floating-point format
+# Options: ieee, alternative
+ARM_FP16=-mfp16-format=ieee
+
+# Thread pointer implementation
+# Options: soft, cp15, auto
+ARM_TP=-mtp=soft
+
+# ============================================================================
+# Zephyr App Library Path (Optional)
+# ============================================================================
+
+# Path to copy the built library to your Zephyr application
+# If set, the library will be automatically copied after build
+# Leave empty or comment out to skip auto-copy
+#
+# Example paths:
+# Linux/WSL:  /home/username/zephyr/app/demo_extLib/lib
+# Windows:    C:/Users/username/Desktop/zephyr/QCOM_37/ecfw_demo/app/demo_extLib/lib
+#
+# Relative paths are also supported (relative to this script's directory):
+# ZEPHYR_APP_LIB_PATH=../../../ecfw_demo/app/demo_extLib/lib
+#
+# Uncomment and set your path:
+# ZEPHYR_APP_LIB_PATH=/path/to/your/zephyr/app/lib
+
+# ============================================================================
+# Notes
+# ============================================================================
+#
+# 1. This file should NOT be committed to git (it's in .gitignore)
+# 2. Each team member should create their own build.config from this template
+# 3. If you don't create build.config, the scripts will use auto-detection
+# 4. For Windows PowerShell, use forward slashes (/) in paths
+#
+# Common Zephyr SDK locations:
+#   - Linux:   /opt/zephyr-sdk-0.17.0 or ~/zephyr-sdk-0.17.0
+#   - WSL:     /home/username/zephyr-sdk-0.17.0
+#   - Windows: C:/zephyr-sdk-0.17.0
+#   - macOS:   /opt/zephyr-sdk-0.17.0 or ~/zephyr-sdk-0.17.0

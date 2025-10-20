@@ -1,0 +1,25 @@
+# Build artifacts
+build_standalone/
+build_debug/
+build_release/
+*.o
+*.obj
+*.d
+
+# Personal configuration (DO NOT commit)
+build.config
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Note: lib/*.a files are intentionally NOT ignored
+# The prebuilt library (lib/libsum.a) should be committed to version control
+# However, build.config should NOT be committed as it contains personal paths

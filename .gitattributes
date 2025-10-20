@@ -1,0 +1,69 @@
+# Git Line Ending Configuration
+# This file ensures consistent line endings across Windows and Linux/WSL
+
+# ============================================================================
+# Shell Scripts - MUST use LF (Unix) line endings
+# ============================================================================
+# These files are executed in bash/WSL and will fail with CRLF endings
+*.sh text eol=lf
+
+# ============================================================================
+# Windows Scripts - Use CRLF (Windows) line endings
+# ============================================================================
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# ============================================================================
+# Text Files - Use native line endings for each OS
+# ============================================================================
+# These files will have CRLF on Windows, LF on Linux/Mac
+*.md text
+*.txt text
+*.c text
+*.h text
+*.cpp text
+*.hpp text
+*.cmake text
+CMakeLists.txt text
+*.conf text
+*.config text
+*.example text
+
+# ============================================================================
+# Binary Files - No line ending conversion
+# ============================================================================
+*.a binary
+*.o binary
+*.so binary
+*.dll binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.gz binary
+
+# ============================================================================
+# Configuration Files
+# ============================================================================
+.gitignore text
+.gitattributes text
+Kconfig text
+
+# ============================================================================
+# Notes
+# ============================================================================
+#
+# What this does:
+# - *.sh files are ALWAYS stored with LF in git, checked out with LF
+# - *.ps1 files are ALWAYS stored with LF in git, checked out with CRLF on Windows
+# - Source files (.c, .h, etc.) use native line endings for your OS
+#
+# Important: After adding this file, you may need to refresh existing files:
+#   git add --renormalize .
+#   git commit -m "Normalize line endings"
+#
